@@ -19,7 +19,7 @@
   communityBubble.className = 'home-info-trigger community-feed';
   communityBubble.dataset.openChapter = 'meteo-messages';
   communityBubble.setAttribute('aria-label', 'Ouvrir la météo partagée et les messages du territoire');
-  communityBubble.innerHTML = '<span class="home-bubble-label" id="communityBubbleHeading">Météo & messages</span><span class="home-bubble-copy" id="communityBubbleLine1">Relevé météo en attente</span><span class="home-bubble-copy" id="communityBubbleLine2">Gel à venir · en attente</span><span class="home-bubble-copy" id="communityBubbleLine3">Bienvenue sur le territoire</span><span class="home-bubble-copy" id="communityBubbleLine4">Les nouvelles apparaîtront ici.</span>';
+  communityBubble.innerHTML = '<span class="home-bubble-label" id="communityBubbleHeading">Le ciel sauvage</span><span class="home-bubble-copy" id="communityBubbleLine1">Relevé météo en attente</span><span class="home-bubble-copy" id="communityBubbleLine2">Gel à venir · en attente</span>';
 
   const calendarBubble = document.createElement('button');
   calendarBubble.type = 'button';
@@ -79,10 +79,6 @@
     if (item.frostRisk === null) return `Gel non estimé ${window}`;
     return item.frostRisk ? `Gel prévu ${window}` : `Pas de gel ${window}`;
   }
-  function shorten(text, maximum = 58) {
-    const value = String(text || 'Message du territoire').replace(/\s+/g, ' ').trim();
-    return value.length > maximum ? `${value.slice(0, maximum - 1)}…` : value;
-  }
   let feedIndex = 0;
   function refreshCommunity() {
     for (const zone of zones) {
@@ -105,13 +101,10 @@
     }));
     const zone = zones[feedIndex % zones.length];
     const weather = latestWeather(zone);
-    const message = messages[feedIndex % messages.length];
     const temperature = Number.isFinite(Number(weather?.temperature)) ? `${Math.round(Number(weather.temperature))}°C` : 'Température en attente';
     document.getElementById('communityBubbleLine1').textContent = `${zone} · ${temperature} · ${skyIcon(weather || {})} ${weather?.condition || 'temps variable'}`;
     document.getElementById('communityBubbleLine2').textContent = frostLine(weather);
-    document.getElementById('communityBubbleLine3').textContent = shorten(message?.title || 'Message du territoire', 48);
-    document.getElementById('communityBubbleLine4').textContent = shorten(message?.message || message?.text || 'Les nouvelles apparaîtront ici.', 58);
-    feedIndex = (feedIndex + 1) % Math.max(zones.length, messages.length);
+    feedIndex = (feedIndex + 1) % zones.length;
   }
 
   const dateParts = new Intl.DateTimeFormat('en-GB', {
@@ -355,16 +348,20 @@
       : `${date.day}/${date.monthDayCount} · ${translate('jour')} · ${date.month}/12 · ${translate('mois')} · ${date.year}`;
     const wildHour = `${hour.number}/${hour.total} · ${translate(hour.label)}`;
     const frenchClock = `${parts.hour} h ${parts.minute}`;
+    const frenchCalendarDate = date.day === 0
+      ? `Jour 0 du ${date.month}/12ᵉ mois de l’an ${date.year}`
+      : `${date.day}/${date.monthDayCount}ᵉ jour du ${date.month}/12ᵉ mois de l’an ${date.year}`;
+    const frenchCalendarHour = `${hour.number}/${hour.total}ᵉ ${hour.label}`;
     const seasonNames = ['L’Éveil', 'La Pleine lumière', 'La Mue', 'La Veille'];
     const seasonName = seasonNames[date.seasonNumber - 1];
     const seasonText = isWild
       ? `${translate(seasonName)} · ${date.seasonNumber}/4`
       : `${seasonName} · ${date.seasonNumber}/4<sup>e</sup> saison`;
-    const shownDate = isWild ? wildDate : dateText;
-    const shownHour = isWild ? wildHour : frenchClock;
+    const shownDate = isWild ? wildDate : frenchCalendarDate;
+    const shownHour = isWild ? wildHour : frenchCalendarHour;
     const frenchReference = document.getElementById('calendarFrenchReference');
     frenchReference.textContent = `(${dateText} · ${frenchClock})`;
-    frenchReference.hidden = !isWild;
+    frenchReference.hidden = isWild;
     document.getElementById('calendarWildSeason').innerHTML = seasonText;
     document.getElementById('calendarBubbleSeason').innerHTML = seasonText;
     document.getElementById('calendarWildDate').innerHTML = shownDate;
@@ -373,7 +370,7 @@
     document.getElementById('calendarBubbleTime').innerHTML = shownHour;
     const bubbleReference = document.getElementById('calendarBubbleFrenchReference');
     bubbleReference.textContent = `(${dateText} · ${frenchClock})`;
-    bubbleReference.hidden = !isWild;
+    bubbleReference.hidden = isWild;
   }
   updateFrenchCalendar();
   refreshCommunity();

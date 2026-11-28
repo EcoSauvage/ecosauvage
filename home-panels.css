@@ -9,7 +9,7 @@
 .home-bubbles > button {
   box-sizing: border-box;
   width: 100%;
-  min-height: 102px;
+  min-height: 126px;
   min-width: 0;
   padding: 9px 11px;
   border: 1px solid #71805b;
@@ -65,7 +65,9 @@
 .home-international-languages button[aria-pressed="true"] { border-color: #859071; background: #e9e1ca; color: #1f392e; font-weight: 700; }
 .home-international-link { white-space: nowrap; }
 .home-bubble-copy { color: #536344; font-size: .78rem; line-height: 1.35; }
-.home-bubble-carousel > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.community-feed > .home-bubble-copy { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-bubble-copy[hidden] { display: none; }
+.calendar-reference { font-size: .72rem; }
 .home-bubble-row { color: #304638; font-size: .8rem; font-weight: 650; line-height: 1.35; }
 .home-info-trigger:focus-visible { outline: 3px solid #77501b; outline-offset: 3px; }
 .calendar-today {
@@ -159,7 +161,7 @@ body[data-theme="dark"] .calendar-detail-note,
 body[data-theme="dark"] .community-detail-note { color: #d1dfd0; }
 @media (max-width: 760px) {
   .home-bubbles { grid-template-columns: 1fr; }
-  .home-bubbles > button { min-height: 88px; }
+  .home-bubbles > button { min-height: 118px; }
   .home-international { grid-template-columns: 1fr; gap: 10px; }
   .home-international-actions { justify-items: start; }
   .calendar-detail-grid { grid-template-columns: 1fr; }

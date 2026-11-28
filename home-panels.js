@@ -16,26 +16,26 @@
 
   const communityBubble = document.createElement('button');
   communityBubble.type = 'button';
-  communityBubble.className = 'home-info-trigger';
+  communityBubble.className = 'home-info-trigger community-feed';
   communityBubble.dataset.openChapter = 'meteo-messages';
   communityBubble.setAttribute('aria-label', 'Ouvrir la météo partagée et les messages du territoire');
-  communityBubble.innerHTML = '<span class="home-bubble-label" id="communityBubbleHeading">Le ciel sauvage</span><span class="home-bubble-copy home-bubble-carousel"><span id="communityBubbleLine1">Relevé météo en attente</span><span id="communityBubbleLine2"></span></span>';
+  communityBubble.innerHTML = '<span class="home-bubble-label" id="communityBubbleHeading">Météo & messages</span><span class="home-bubble-copy" id="communityBubbleLine1">Relevé météo en attente</span><span class="home-bubble-copy" id="communityBubbleLine2">Gel à venir · en attente</span><span class="home-bubble-copy" id="communityBubbleLine3">Bienvenue sur le territoire</span><span class="home-bubble-copy" id="communityBubbleLine4">Les nouvelles apparaîtront ici.</span>';
 
   const calendarBubble = document.createElement('button');
   calendarBubble.type = 'button';
   calendarBubble.className = 'home-info-trigger';
   calendarBubble.dataset.openChapter = 'calendrier-sauvage';
   calendarBubble.setAttribute('aria-label', 'Ouvrir le calendrier sauvage et les heures vivantes');
-  calendarBubble.innerHTML = '<span class="home-bubble-label" id="calendarBubbleSeason">L’Éveil · 1/4ᵉ saison</span><span class="home-bubble-copy" id="calendarBubbleDate">Date du calendrier sauvage</span><span class="home-bubble-copy" id="calendarBubbleTime">Heure vivante</span>';
-  calendarBubble.querySelectorAll('#calendarBubbleSeason, #calendarBubbleDate, #calendarBubbleTime').forEach(node => { node.dataset.noWild = ''; });
+  calendarBubble.innerHTML = '<span class="home-bubble-label" id="calendarBubbleSeason">L’Éveil · 1/4ᵉ saison</span><span class="home-bubble-copy" id="calendarBubbleDate">Date du calendrier sauvage</span><span class="home-bubble-copy" id="calendarBubbleTime">Heure vivante</span><span class="home-bubble-copy calendar-reference" id="calendarBubbleFrenchReference" hidden></span>';
+  calendarBubble.querySelectorAll('#calendarBubbleSeason, #calendarBubbleDate, #calendarBubbleTime, #calendarBubbleFrenchReference').forEach(node => { node.dataset.noWild = ''; });
   bubbles.append(communityBubble, calendarBubble, counter);
   hero.prepend(bubbles);
 
   const calendar = document.createElement('section');
   calendar.id = 'calendrier-sauvage';
   calendar.className = 'wrap section calendar-detail';
-  calendar.innerHTML = '<p class="eyebrow">LE TEMPS SAUVAGE</p><h2>Le calendrier suit la Terre.</h2><div class="calendar-today"><strong id="calendarWildSeason">L’Éveil · 1/4ᵉ saison</strong><strong id="calendarWildDate">Date du calendrier sauvage</strong><time id="calendarFrenchDate">Date française</time><time id="calendarFrenchTime">Heure française</time><span id="calendarWildHour">Heure vivante</span></div><div class="calendar-detail-grid"><article><h3>Les saisons</h3><p>Chaque saison commence au jour 0 d’un équinoxe ou d’un solstice. Ses trois mois se partagent aussi régulièrement que possible les jours jusqu’au passage suivant.</p></article><article><h3>Les heures vivantes</h3><p>Le jour est partagé en 12 heures variables, du lever au coucher du Soleil. La nuit se divise en quatre veilles, selon sa durée réelle.</p></article></div><a class="button" href="assets/calendrier-ecosauvage-ans-1-a-10.pdf" target="_blank" rel="noopener">Ouvrir le calendrier · ans 1 à 10 ↗</a>';
-  calendar.querySelectorAll('#calendarWildSeason, #calendarWildDate, #calendarFrenchDate, #calendarFrenchTime, #calendarWildHour').forEach(node => { node.dataset.noWild = ''; });
+  calendar.innerHTML = '<p class="eyebrow">LE TEMPS SAUVAGE</p><h2>Le calendrier suit la Terre.</h2><div class="calendar-today"><strong id="calendarWildSeason">L’Éveil · 1/4ᵉ saison</strong><strong id="calendarWildDate">Date du calendrier sauvage</strong><span id="calendarWildHour">Heure vivante</span><time id="calendarFrenchReference" class="calendar-reference" hidden></time></div><div class="calendar-detail-grid"><article><h3>Les saisons</h3><p>Chaque saison commence au jour 0 d’un équinoxe ou d’un solstice. Ses trois mois se partagent aussi régulièrement que possible les jours jusqu’au passage suivant.</p></article><article><h3>Les heures vivantes</h3><p>Le jour est partagé en 12 heures variables, du lever au coucher du Soleil. La nuit se divise en quatre veilles, selon sa durée réelle.</p></article></div><a class="button" href="assets/calendrier-ecosauvage-ans-1-a-10.pdf" target="_blank" rel="noopener">Ouvrir le calendrier · ans 1 à 10 ↗</a>';
+  calendar.querySelectorAll('#calendarWildSeason, #calendarWildDate, #calendarFrenchReference, #calendarWildHour').forEach(node => { node.dataset.noWild = ''; });
 
   const community = document.createElement('section');
   community.id = 'meteo-messages';
@@ -83,20 +83,6 @@
     const value = String(text || 'Message du territoire').replace(/\s+/g, ' ').trim();
     return value.length > maximum ? `${value.slice(0, maximum - 1)}…` : value;
   }
-  function buildCommunityQueue() {
-    const queue = zones.map(zone => {
-      const item = latestWeather(zone);
-      const temperature = Number.isFinite(Number(item?.temperature)) ? `${Math.round(Number(item.temperature))}°C` : 'Température en attente';
-      return { kind: 'weather', heading: `Météo · ${zone}`, line1: `${temperature} · ${skyIcon(item || {})} ${item?.condition || 'temps variable'}`, line2: frostLine(item) };
-    });
-    const messages = publishedMessages();
-    if (messages.length) {
-      messages.forEach(item => queue.push({ kind: 'message', heading: 'Actus & messages', line1: shorten(item.title || 'Message du territoire', 48), line2: shorten(item.message || item.text || '', 58) }));
-    } else {
-      queue.push({ kind: 'message', heading: 'Actus & messages', line1: 'Aucun message publié', line2: 'Les nouvelles du territoire apparaîtront ici.' });
-    }
-    return queue;
-  }
   let feedIndex = 0;
   function refreshCommunity() {
     for (const zone of zones) {
@@ -106,20 +92,6 @@
       if (current) current.textContent = item ? `${Math.round(Number(item.temperature))}°C · ${skyIcon(item)} ${item.condition}` : 'Température · temps en attente';
       if (frost) frost.textContent = frostLine(item);
     }
-    const queue = buildCommunityQueue();
-    const item = queue[feedIndex % queue.length];
-    feedIndex = (feedIndex + 1) % queue.length;
-    const heading = document.getElementById('communityBubbleHeading');
-    const line = document.querySelector('.home-bubble-carousel');
-    const line1 = document.getElementById('communityBubbleLine1');
-    const line2 = document.getElementById('communityBubbleLine2');
-    line.classList.add('is-changing');
-    window.setTimeout(() => {
-      heading.textContent = item.heading;
-      line1.textContent = item.line1;
-      line2.textContent = item.line2;
-      line.classList.remove('is-changing');
-    }, 160);
     const list = document.getElementById('communityMessageList');
     const messages = publishedMessages();
     list.replaceChildren(...messages.map(item => {
@@ -131,6 +103,15 @@
       article.append(heading, message);
       return article;
     }));
+    const zone = zones[feedIndex % zones.length];
+    const weather = latestWeather(zone);
+    const message = messages[feedIndex % messages.length];
+    const temperature = Number.isFinite(Number(weather?.temperature)) ? `${Math.round(Number(weather.temperature))}°C` : 'Température en attente';
+    document.getElementById('communityBubbleLine1').textContent = `${zone} · ${temperature} · ${skyIcon(weather || {})} ${weather?.condition || 'temps variable'}`;
+    document.getElementById('communityBubbleLine2').textContent = frostLine(weather);
+    document.getElementById('communityBubbleLine3').textContent = shorten(message?.title || 'Message du territoire', 48);
+    document.getElementById('communityBubbleLine4').textContent = shorten(message?.message || message?.text || 'Les nouvelles apparaîtront ici.', 58);
+    feedIndex = (feedIndex + 1) % Math.max(zones.length, messages.length);
   }
 
   const dateParts = new Intl.DateTimeFormat('en-GB', {
@@ -379,18 +360,20 @@
     const seasonText = isWild
       ? `${translate(seasonName)} · ${date.seasonNumber}/4`
       : `${seasonName} · ${date.seasonNumber}/4<sup>e</sup> saison`;
-    const shownDate = isWild ? `${wildDate} (${dateText})` : dateText;
-    const shownHour = isWild ? `${wildHour} (${frenchClock})` : frenchClock;
+    const shownDate = isWild ? wildDate : dateText;
+    const shownHour = isWild ? wildHour : frenchClock;
+    const frenchReference = document.getElementById('calendarFrenchReference');
+    frenchReference.textContent = `(${dateText} · ${frenchClock})`;
+    frenchReference.hidden = !isWild;
     document.getElementById('calendarWildSeason').innerHTML = seasonText;
     document.getElementById('calendarBubbleSeason').innerHTML = seasonText;
     document.getElementById('calendarWildDate').innerHTML = shownDate;
-    document.getElementById('calendarFrenchDate').textContent = dateText;
-    document.getElementById('calendarFrenchDate').hidden = true;
-    document.getElementById('calendarFrenchTime').textContent = frenchClock;
-    document.getElementById('calendarFrenchTime').hidden = true;
     document.getElementById('calendarWildHour').innerHTML = shownHour;
     document.getElementById('calendarBubbleDate').innerHTML = shownDate;
     document.getElementById('calendarBubbleTime').innerHTML = shownHour;
+    const bubbleReference = document.getElementById('calendarBubbleFrenchReference');
+    bubbleReference.textContent = `(${dateText} · ${frenchClock})`;
+    bubbleReference.hidden = !isWild;
   }
   updateFrenchCalendar();
   refreshCommunity();

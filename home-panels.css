@@ -1,0 +1,169 @@
+.home-bubbles {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  margin: 0 0 16px;
+}
+.home-bubbles > button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 102px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid #71805b;
+  border-radius: 10px;
+  background: #fff9e9;
+  box-shadow: 2px 2px 0 #d4a34d;
+  color: #243b2e;
+  cursor: pointer;
+  text-align: left;
+}
+.home-bubbles > button:hover { background: #fffdf5; }
+.home-bubbles .home-counter-trigger { align-self: stretch; }
+.home-info-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  font: inherit;
+  line-height: 1.25;
+}
+.home-bubble-label { color: #173b32; font-size: .82rem; font-weight: 700; }
+.home-bubbles sup,
+.calendar-today sup { font-size: .68em; line-height: 0; vertical-align: super; }
+.home-international {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 18px;
+  align-items: center;
+  margin: 0 auto 18px;
+  padding: 12px 16px;
+  border: 1px solid #9b9b79;
+  border-radius: 12px;
+  background: #f6f0df;
+  color: #293d31;
+}
+.home-international .eyebrow { margin: 0 0 3px; font-size: .65rem; }
+.home-international h2 { margin: 0 0 3px; color: #1f3a2e; font-size: 1.12rem; }
+.home-international-copy > p:not(.eyebrow) { margin: 0; font-size: .84rem; line-height: 1.45; }
+.home-international .home-international-note { margin-top: 4px !important; color: #5a654f; font-size: .73rem !important; }
+.home-international-actions { display: grid; justify-items: end; gap: 8px; }
+.home-international-languages { display: flex; gap: 4px; }
+.home-international-languages button {
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #405545;
+  font: inherit;
+  font-size: .7rem;
+  cursor: pointer;
+}
+.home-international-languages button[aria-pressed="true"] { border-color: #859071; background: #e9e1ca; color: #1f392e; font-weight: 700; }
+.home-international-link { white-space: nowrap; }
+.home-bubble-copy { color: #536344; font-size: .78rem; line-height: 1.35; }
+.home-bubble-row { color: #304638; font-size: .8rem; font-weight: 650; line-height: 1.35; }
+.home-info-trigger:focus-visible { outline: 3px solid #77501b; outline-offset: 3px; }
+.calendar-today {
+  display: grid;
+  gap: 5px;
+  margin: 16px 0 22px;
+  padding: 14px 16px;
+  border-left: 3px solid #d4a34d;
+  background: #fff9e9;
+  color: #243b2e;
+}
+.calendar-today strong { color: #173b32; font-size: 1.05rem; }
+.calendar-today time { color: #536344; font-size: .9rem; }
+.calendar-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.calendar-detail-grid article,
+.weather-zones article {
+  padding: 16px;
+  border: 1px solid #89936f;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #263c30;
+}
+.calendar-detail-grid h3,
+.weather-zones h3,
+.community-messages h3 { margin-top: 0; color: #243b2e; }
+.calendar-detail-grid p,
+.community-detail p { color: #3e5040; line-height: 1.6; }
+.community-detail p { color: #3e5040; }
+.community-intro { margin-bottom: 18px; }
+.calendar-detail-note,
+.community-detail-note { margin-top: 18px; color: #536344; font-size: .86rem; }
+.weather-zones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.weather-zones article { text-align: center; }
+.weather-zones article>span { font-size: 1.3rem; }
+.weather-zones h3 { margin: 8px 0 4px; font-size: 1rem; }
+.weather-zones p { margin: 0; font-size: .82rem; }
+.weather-zones p + p { margin-top: 5px; }
+.community-messages {
+  margin-top: 24px;
+  padding: 16px;
+  border-left: 3px solid #9caa73;
+  background: #fffaf0;
+}
+.community-messages article { padding: 10px 0; border-bottom: 1px solid #d8d4c3; }
+.community-messages article:last-child { border-bottom: 0; }
+.community-messages h4 { margin: 0 0 4px; color: #243b2e; }
+.community-messages article p { margin: 0; }
+body[data-theme="dark"] .home-bubbles > button {
+  border-color: #83a18b;
+  background: #153b36;
+  box-shadow: 2px 2px 0 #7f7846;
+  color: #eff5e8;
+}
+body[data-theme="dark"] .home-international { border-color: #526d5b; background: #142f2a; color: #e4ecdf; }
+body[data-theme="dark"] .home-international h2 { color: #eaf1e4; }
+body[data-theme="dark"] .home-international .home-international-note { color: #c8d5c1; }
+body[data-theme="dark"] .home-international-languages button { color: #d1dfd0; }
+body[data-theme="dark"] .home-international-languages button[aria-pressed="true"] { border-color: #a2b293; background: #23483e; color: #f1f5ea; }
+body[data-theme="dark"] .home-bubbles > button:hover { background: #1d4a42; }
+body[data-theme="dark"] .home-bubble-label,
+body[data-theme="dark"] .home-bubble-row { color: #eff5e8; }
+body[data-theme="dark"] .home-bubble-copy { color: #c6d8c4; }
+body[data-theme="dark"] .calendar-today,
+body[data-theme="dark"] .calendar-detail-grid article,
+body[data-theme="dark"] .weather-zones article,
+body[data-theme="dark"] .community-messages {
+  border-color: #617d70;
+  background: #12342f;
+  color: #eff5e8;
+}
+body[data-theme="dark"] .calendar-today strong,
+body[data-theme="dark"] .calendar-detail-grid h3,
+body[data-theme="dark"] .weather-zones h3,
+body[data-theme="dark"] .community-messages h3 { color: #eff5e8; }
+body[data-theme="dark"] .community-messages h4 { color: #eff5e8; }
+body[data-theme="dark"] .community-messages article { border-color: #496359; }
+body[data-theme="dark"] .calendar-today time,
+body[data-theme="dark"] .calendar-detail-grid p,
+body[data-theme="dark"] .community-detail p,
+body[data-theme="dark"] .calendar-detail-note,
+body[data-theme="dark"] .community-detail-note { color: #d1dfd0; }
+@media (max-width: 760px) {
+  .home-bubbles { grid-template-columns: 1fr; }
+  .home-bubbles > button { min-height: 88px; }
+  .home-international { grid-template-columns: 1fr; gap: 10px; }
+  .home-international-actions { justify-items: start; }
+  .calendar-detail-grid { grid-template-columns: 1fr; }
+  .weather-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.home-bubble-copy,
+.home-bubble-row { display: block; width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }

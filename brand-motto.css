@@ -1,0 +1,9 @@
+.territory-header .brand-name .brand-motto,
+.territory-footer .brand-motto {
+  display: block;
+  margin-top: 4px;
+  color: currentColor;
+  font: 700 6px/1.25 'IBM Plex Mono', monospace;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}

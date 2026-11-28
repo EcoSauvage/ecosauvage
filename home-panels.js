@@ -19,7 +19,7 @@
   communityBubble.className = 'home-info-trigger';
   communityBubble.dataset.openChapter = 'meteo-messages';
   communityBubble.setAttribute('aria-label', 'Ouvrir la météo partagée et les messages du territoire');
-  communityBubble.innerHTML = '<span class="home-bubble-label" id="communityBubbleHeading">Le ciel sauvage</span><span class="home-bubble-copy home-bubble-carousel" id="communityBubbleLine">Relevé météo en attente</span>';
+  communityBubble.innerHTML = '<span class="home-bubble-label" id="communityBubbleHeading">Le ciel sauvage</span><span class="home-bubble-copy home-bubble-carousel"><span id="communityBubbleLine1">Relevé météo en attente</span><span id="communityBubbleLine2"></span></span>';
 
   const calendarBubble = document.createElement('button');
   calendarBubble.type = 'button';
@@ -73,12 +73,6 @@
     if (/soleil|clair|ensoleill/.test(state)) return '☀️';
     return '🌡️';
   }
-  function weatherLine(item, zone, includeZone = false) {
-    if (!item) return `${zone} · relevé en attente`;
-    const temperature = Number.isFinite(Number(item.temperature)) ? `${Math.round(Number(item.temperature))}°C` : 'température indisponible';
-    const frostText = frostLine(item);
-    return `${includeZone ? `${zone} · ` : ''}${temperature} · ${skyIcon(item)} ${item.condition || 'temps variable'} · ${frostText}`;
-  }
   function frostLine(item) {
     if (!item?.frostWindow) return 'Gel à venir · en attente';
     const window = item.frostWindow;
@@ -90,12 +84,16 @@
     return value.length > maximum ? `${value.slice(0, maximum - 1)}…` : value;
   }
   function buildCommunityQueue() {
-    const queue = zones.map(zone => ({ kind: 'weather', heading: 'Le ciel sauvage', text: weatherLine(latestWeather(zone), zone, true) }));
+    const queue = zones.map(zone => {
+      const item = latestWeather(zone);
+      const temperature = Number.isFinite(Number(item?.temperature)) ? `${Math.round(Number(item.temperature))}°C` : 'Température en attente';
+      return { kind: 'weather', heading: `Météo · ${zone}`, line1: `${temperature} · ${skyIcon(item || {})} ${item?.condition || 'temps variable'}`, line2: frostLine(item) };
+    });
     const messages = publishedMessages();
     if (messages.length) {
-      messages.forEach(item => queue.push({ kind: 'message', heading: 'Actus & messages', text: shorten([item.title, item.message || item.text].filter(Boolean).join(' · ')) }));
+      messages.forEach(item => queue.push({ kind: 'message', heading: 'Actus & messages', line1: shorten(item.title || 'Message du territoire', 48), line2: shorten(item.message || item.text || '', 58) }));
     } else {
-      queue.push({ kind: 'message', heading: 'Actus & messages', text: 'Aucun message publié pour l’instant' });
+      queue.push({ kind: 'message', heading: 'Actus & messages', line1: 'Aucun message publié', line2: 'Les nouvelles du territoire apparaîtront ici.' });
     }
     return queue;
   }
@@ -112,11 +110,14 @@
     const item = queue[feedIndex % queue.length];
     feedIndex = (feedIndex + 1) % queue.length;
     const heading = document.getElementById('communityBubbleHeading');
-    const line = document.getElementById('communityBubbleLine');
+    const line = document.querySelector('.home-bubble-carousel');
+    const line1 = document.getElementById('communityBubbleLine1');
+    const line2 = document.getElementById('communityBubbleLine2');
     line.classList.add('is-changing');
     window.setTimeout(() => {
       heading.textContent = item.heading;
-      line.textContent = item.text;
+      line1.textContent = item.line1;
+      line2.textContent = item.line2;
       line.classList.remove('is-changing');
     }, 160);
     const list = document.getElementById('communityMessageList');

@@ -378,8 +378,8 @@
     const seasonText = isWild
       ? `${translate(seasonName)} · ${date.seasonNumber}/4`
       : `${seasonName} · ${date.seasonNumber}/4<sup>e</sup> saison`;
-    const shownDate = isWild ? wildDate : dateText;
-    const shownHour = isWild ? wildHour : frenchClock;
+    const shownDate = isWild ? `${wildDate} (${dateText})` : dateText;
+    const shownHour = isWild ? `${wildHour} (${frenchClock})` : frenchClock;
     document.getElementById('calendarWildSeason').innerHTML = seasonText;
     document.getElementById('calendarBubbleSeason').innerHTML = seasonText;
     document.getElementById('calendarWildDate').innerHTML = shownDate;

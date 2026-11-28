@@ -7,3 +7,6 @@
   letter-spacing: .04em;
   white-space: nowrap;
 }
+
+.brand-motto .wild-text { display: block; white-space: pre-line; }
+.symbols-section figcaption .wild-text { display: block; white-space: pre-line; }

@@ -2,7 +2,8 @@
 // Keep the complete narrative and its existing recordings in one destination.
 const origin=document.getElementById('territoire-origines');
 if(origin){const note=document.createElement('article');note.className='documented-archives';note.innerHTML='<h3>Les traces déjà réunies</h3><p>Le récit d’origine, deux podcasts de présentation et quatre chansons accompagnent la naissance de l’IbèreTerre. Les images du jardin, du safran, du verger et de la Meute en montrent la vie sur le terrain.</p><p>Ces récits et créations composent la mémoire du projet. Ils sont présentés comme tels, sans leur attribuer la valeur de documents historiques.</p><button class="button" data-propose-action="Partager un récit, une photographie ou une archive :">Partager une trace ↗</button>';origin.prepend(note);}
-const dossier=territoryDossier;territoryDossier=function(id){if(id==='memoire'){document.getElementById('detailDialog').close();window.ecoExplorer.open('territoire-origines');return;}dossier(id);};
+// Let the memory button open its dossier above the origins chapter. Reopening
+// the already active chapter here made the button appear to do nothing.
 // Remove empty future collection entries until their five source cards are ready.
 
 document.querySelectorAll('[href="atelier-cartes.html"],.territory-footer a[href="index.html"]').forEach(a=>a.remove());

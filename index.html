@@ -71,7 +71,7 @@
       </nav>
       <section class="support" aria-label="Soutenir ÉcoSauvage">
         <p><span class="wildcopy">Aporta sen, a ta mesura. A meuta e a jardina gardan a porta.</span><span class="translation">Soutien libre, à votre mesure. La Meute et le jardin gardent la porte ouverte.</span></p>
-        <div><a href="https://www.helloasso.com/associations/ecojardin/formulaires/3"><span class="wildcopy">Dona sen ↗</span><span class="translation">Don libre ↗</span></a><a href="https://www.helloasso.com/associations/ecojardin/adhesions/membre-ecojardin"><span class="wildcopy">Adesiona sen ↗</span><span class="translation">Adhésion libre ↗</span></a></div>
+        <div><a href="mailto:contact@ecosauvage.fr?subject=Soutien%20%C3%89coSauvage"><span class="wildcopy">Daren per a arten ↗</span><span class="translation">Nous écrire pour soutenir ↗</span></a><a href="mailto:contact@ecosauvage.fr?subject=Adh%C3%A9sion%20%C3%89coJardin"><span class="wildcopy">Daren per a darena ↗</span><span class="translation">Nous écrire pour adhérer ↗</span></a></div>
       </section>
     </main>
     <footer class="foot"><span class="foot-note">ÉcoSauvage · ÉcoJardin · La Meute Sauvage<br><span class="wildcopy">Dehors es en via.</span><span class="translation">Le dehors est en chemin.</span></span></footer>
@@ -83,7 +83,7 @@
     if(oldSection){const aliases={territoire:'atlas',ecojardin:'ecojardin-ouvrages',meute:'chiens','contact-general':'passeport'};location.replace('territoire.html#'+(aliases[oldSection]||oldSection));}
     const toggle=document.getElementById('translate');
     const languageStorageKey='ecosauvage-language';
-    const initialFrench=localStorage.getItem(languageStorageKey)==='fr';
+    const initialFrench=new URLSearchParams(location.search).get('lang')==='fr';
     document.body.classList.toggle('fr',initialFrench);
     document.documentElement.lang=initialFrench?'fr':'art';
     toggle.setAttribute('aria-pressed',String(initialFrench));
